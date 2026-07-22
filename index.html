@@ -1,0 +1,607 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0F6674">
+<title>MeDISCARD</title>
+<style>
+:root{
+  --primary:#0F6674;
+  --primary-dark:#0A4F5A;
+  --primary-soft:#EAF5F6;
+  --ink:#15252B;
+  --muted:#66777E;
+  --line:#DDE7EA;
+  --surface:#FFFFFF;
+  --background:#F5F8F9;
+  --shadow:0 14px 35px rgba(18,55,64,.09);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  min-height:100vh;
+  background:var(--background);
+  color:var(--ink);
+  font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+}
+button,input{font:inherit}
+button{-webkit-tap-highlight-color:transparent}
+.app{
+  width:min(100%,600px);
+  min-height:100vh;
+  margin:0 auto;
+  padding:max(28px,env(safe-area-inset-top)) 18px max(34px,env(safe-area-inset-bottom));
+}
+.screen{display:none;animation:fade .18s ease}
+.screen.active{display:block}
+#result.active{display:flex}
+@keyframes fade{from{opacity:.35;transform:translateY(4px)}to{opacity:1;transform:none}}
+
+.brand{padding:20px 4px 27px}
+.wordmark{
+  margin:0;
+  font-size:36px;
+  line-height:1;
+  letter-spacing:-1.4px;
+  font-weight:800;
+  color:var(--primary-dark);
+}
+.wordmark span{color:var(--primary)}
+.tagline{
+  margin:10px 0 0;
+  color:var(--muted);
+  font-size:15px;
+  font-weight:500;
+}
+
+.panel{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:24px;
+  box-shadow:var(--shadow);
+  overflow:hidden;
+}
+.search-wrap{position:relative;padding:18px}
+.search-icon{
+  position:absolute;
+  left:36px;
+  top:50%;
+  width:21px;height:21px;
+  transform:translateY(-50%);
+  color:#71848B;
+  pointer-events:none;
+}
+.search{
+  width:100%;
+  height:62px;
+  border:1.5px solid #CBD9DD;
+  border-radius:17px;
+  background:#FBFCFC;
+  color:var(--ink);
+  padding:0 18px 0 52px;
+  font-size:18px;
+  outline:none;
+  transition:.15s ease;
+}
+.search::placeholder{color:#87979D}
+.search:focus{
+  background:#fff;
+  border-color:var(--primary);
+  box-shadow:0 0 0 4px rgba(15,102,116,.10);
+}
+.results{border-top:1px solid transparent}
+.results.has-items{border-top-color:var(--line)}
+.med-item{
+  appearance:none;
+  width:100%;
+  min-height:78px;
+  padding:16px 20px;
+  border:0;
+  border-bottom:1px solid var(--line);
+  background:#fff;
+  text-align:left;
+  cursor:pointer;
+}
+.med-item:last-child{border-bottom:0}
+.med-item:active{background:var(--primary-soft)}
+.med-name{
+  display:block;
+  font-size:17px;
+  line-height:1.25;
+  font-weight:730;
+  color:var(--ink);
+}
+.med-generic{
+  display:block;
+  margin-top:5px;
+  color:var(--muted);
+  font-size:13.5px;
+  line-height:1.35;
+}
+.footer-note{
+  margin:22px 12px 0;
+  color:#859399;
+  font-size:11.5px;
+  line-height:1.55;
+  text-align:center;
+}
+
+.topbar{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  margin-bottom:18px;
+}
+.back{
+  appearance:none;
+  border:0;
+  background:transparent;
+  color:var(--primary);
+  min-height:44px;
+  padding:0 5px 0 0;
+  font-weight:700;
+  cursor:pointer;
+}
+.screen-title{
+  margin:0;
+  font-size:17px;
+  font-weight:750;
+}
+.med-card{
+  background:#fff;
+  border:1px solid var(--line);
+  border-radius:24px;
+  box-shadow:var(--shadow);
+  padding:24px 20px 20px;
+}
+.selected-name{
+  margin:0;
+  font-size:25px;
+  line-height:1.18;
+  letter-spacing:-.35px;
+}
+.selected-generic{
+  margin:8px 0 0;
+  color:var(--muted);
+  font-size:15px;
+  line-height:1.45;
+}
+.rule-card{
+  margin:22px 0;
+  padding:16px 17px;
+  background:var(--primary-soft);
+  border:1px solid #D5E9EC;
+  border-radius:17px;
+}
+.eyebrow{
+  display:block;
+  color:#667A81;
+  font-size:12px;
+  font-weight:750;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+}
+.rule-value{
+  display:block;
+  margin-top:6px;
+  color:var(--primary-dark);
+  font-size:23px;
+  font-weight:800;
+}
+.rule-condition{
+  display:block;
+  margin-top:6px;
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.4;
+}
+.field-label{
+  display:block;
+  margin:0 0 9px;
+  font-size:14px;
+  font-weight:750;
+}
+.date-row{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto;
+  gap:10px;
+}
+.date-input{
+  width:100%;
+  height:58px;
+  border:1.5px solid #CBD9DD;
+  border-radius:16px;
+  padding:0 14px;
+  background:#fff;
+  color:var(--ink);
+  outline:none;
+}
+.date-input:focus{
+  border-color:var(--primary);
+  box-shadow:0 0 0 4px rgba(15,102,116,.10);
+}
+.today{
+  min-width:86px;
+  border:1.5px solid #BFD3D8;
+  border-radius:16px;
+  background:#fff;
+  color:var(--primary);
+  font-weight:750;
+  cursor:pointer;
+}
+.primary{
+  appearance:none;
+  width:100%;
+  min-height:58px;
+  margin-top:18px;
+  border:0;
+  border-radius:17px;
+  background:var(--primary);
+  color:#fff;
+  font-size:16px;
+  font-weight:780;
+  cursor:pointer;
+  box-shadow:0 9px 20px rgba(15,102,116,.20);
+}
+.primary:active{background:var(--primary-dark);transform:translateY(1px)}
+
+.result-screen{
+  display:none;
+  min-height:calc(100vh - max(62px,env(safe-area-inset-top)) - max(68px,env(safe-area-inset-bottom)));
+  flex-direction:column;
+  justify-content:center;
+}
+.hero{
+  background:#fff;
+  border:1px solid var(--line);
+  border-radius:28px;
+  box-shadow:var(--shadow);
+  padding:44px 19px 27px;
+  text-align:center;
+}
+.hero-kicker{
+  color:#6D7F85;
+  font-size:13px;
+  font-weight:800;
+  letter-spacing:.20em;
+}
+.hero-date{
+  margin-top:24px;
+  color:var(--primary-dark);
+  font-size:clamp(43px,11vw,66px);
+  line-height:1.03;
+  letter-spacing:-1.8px;
+  font-weight:850;
+  overflow-wrap:anywhere;
+}
+.hero-day{
+  margin-top:16px;
+  color:var(--ink);
+  font-size:22px;
+  font-weight:780;
+  letter-spacing:.06em;
+}
+.summary{
+  margin-top:28px;
+  padding-top:22px;
+  border-top:1px solid var(--line);
+  display:grid;
+  gap:13px;
+  text-align:left;
+}
+.summary-row{
+  display:grid;
+  grid-template-columns:95px 1fr;
+  gap:14px;
+  align-items:start;
+  font-size:13.5px;
+  line-height:1.4;
+}
+.summary-key{color:var(--muted);font-weight:650}
+.summary-value{color:var(--ink);font-weight:720}
+.hidden{display:none!important}
+
+@media (min-width:700px){
+  .app{padding-top:52px}
+}
+</style>
+</head>
+<body>
+<main class="app">
+  <section id="home" class="screen active">
+    <header class="brand">
+      <h1 class="wordmark">Me<span>DISCARD</span></h1>
+      <p class="tagline">Medication Discard Calculator</p>
+    </header>
+
+    <div class="panel">
+      <div class="search-wrap">
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"></circle>
+          <path d="M16.5 16.5 21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+        </svg>
+        <input id="search" class="search" type="search" autocomplete="off"
+          autocorrect="off" spellcheck="false"
+          aria-label="Search medication"
+          placeholder="Search brand or generic name">
+      </div>
+      <div id="results" class="results"></div>
+    </div>
+
+    <p class="footer-note">
+      Prototype based on the photographed CGH Pharmacy guideline GL/PHA/02-001.
+      Verify all entries and current Pharmacy approval before clinical implementation.
+    </p>
+  </section>
+
+  <section id="calc" class="screen">
+    <div class="topbar">
+      <button class="back" type="button" onclick="goHome()">← Back</button>
+      <h2 class="screen-title">Opened date</h2>
+    </div>
+
+    <div class="med-card">
+      <h2 id="medName" class="selected-name"></h2>
+      <p id="generic" class="selected-generic"></p>
+
+      <div class="rule-card">
+        <span class="eyebrow">Discard after opening</span>
+        <strong id="ruleText" class="rule-value"></strong>
+        <span id="condition" class="rule-condition"></span>
+      </div>
+
+      <label class="field-label" for="opened">Opened date</label>
+      <div class="date-row">
+        <input id="opened" class="date-input" type="date">
+        <button class="today" type="button" onclick="setToday()">Today</button>
+      </div>
+
+      <button class="primary" type="button" onclick="calculate()">Calculate discard date</button>
+    </div>
+  </section>
+
+  <section id="result" class="result-screen">
+    <div class="hero">
+      <div id="resultKicker" class="hero-kicker">DISCARD ON</div>
+      <div id="resultDate" class="hero-date"></div>
+      <div id="resultDay" class="hero-day"></div>
+
+      <div id="summary" class="summary">
+        <div class="summary-row">
+          <span class="summary-key">Medication</span>
+          <span id="summaryMedication" class="summary-value"></span>
+        </div>
+        <div id="openedSummaryRow" class="summary-row">
+          <span class="summary-key">Opened</span>
+          <span id="summaryOpened" class="summary-value"></span>
+        </div>
+        <div class="summary-row">
+          <span class="summary-key">Rule</span>
+          <span id="summaryRule" class="summary-value"></span>
+        </div>
+        <div id="storageRow" class="summary-row">
+          <span class="summary-key">Storage</span>
+          <span id="summaryStorage" class="summary-value"></span>
+        </div>
+      </div>
+    </div>
+
+    <button class="primary" type="button" onclick="resetApp()">New calculation</button>
+  </section>
+</main>
+
+<script>
+const meds=[{"name": "DMP", "generic": "Dextromethorphan mixture", "aliases": ["dextromethorphan", "dextromethorphan mixture"], "kind": "duration", "unit": "months", "value": 6}, {"name": "Lactulose", "generic": "Lactulose oral solution", "aliases": ["duphalac"], "kind": "duration", "unit": "months", "value": 6}, {"name": "Keppra", "generic": "Levetiracetam oral solution", "aliases": ["levetiracetam"], "kind": "duration", "unit": "months", "value": 6}, {"name": "MMT", "generic": "Oral mixture", "aliases": ["mmt"], "kind": "duration", "unit": "months", "value": 6}, {"name": "KCL", "generic": "Potassium chloride oral solution", "aliases": ["potassium chloride"], "kind": "duration", "unit": "months", "value": 6}, {"name": "Risperidone Oral Solution 1 mg/mL", "generic": "Risperidone", "aliases": ["risperdal"], "kind": "duration", "unit": "months", "value": 4}, {"name": "Procodin", "generic": "Oral mixture", "aliases": ["procodin"], "kind": "duration", "unit": "months", "value": 6}, {"name": "Dextrose Tolerance Solution (Trutol) 75 g", "generic": "Glucose tolerance solution", "aliases": ["trutol", "dextrose tolerance"], "kind": "duration", "unit": "hours", "value": 24}, {"name": "Gastrografin Oral Solution", "generic": "Diatrizoate oral contrast", "aliases": ["gastrografin", "diatrizoate"], "kind": "duration", "unit": "hours", "value": 72}, {"name": "Glyceryl Trinitrate Tablets 500 mcg", "generic": "Glyceryl trinitrate", "aliases": ["gtn", "nitroglycerin"], "kind": "duration", "unit": "weeks", "value": 8}, {"name": "Actrapid vial / Penfill", "generic": "Human insulin", "aliases": ["actrapid", "regular insulin"], "kind": "duration", "unit": "weeks", "value": 6, "condition": "Store below 30°C"}, {"name": "Insulatard vial", "generic": "Isophane insulin", "aliases": ["insulatard", "nph insulin"], "kind": "duration", "unit": "weeks", "value": 4, "condition": "Store below 30°C"}, {"name": "Insulatard Penfill", "generic": "Isophane insulin", "aliases": ["insulatard", "nph insulin"], "kind": "duration", "unit": "weeks", "value": 6, "condition": "Store below 30°C"}, {"name": "Mixtard vial", "generic": "Biphasic human insulin", "aliases": ["mixtard"], "kind": "duration", "unit": "weeks", "value": 5, "condition": "Store below 30°C"}, {"name": "Mixtard Penfill", "generic": "Biphasic human insulin", "aliases": ["mixtard"], "kind": "duration", "unit": "weeks", "value": 6, "condition": "Store below 30°C"}, {"name": "Levemir FlexPen", "generic": "Insulin detemir", "aliases": ["levemir", "detemir"], "kind": "duration", "unit": "weeks", "value": 6, "condition": "Store below 30°C"}, {"name": "Apidra SoloStar", "generic": "Insulin glulisine", "aliases": ["apidra", "glulisine"], "kind": "message", "message": "REFER TO MANUFACTURER'S RECOMMENDATION", "condition": "Guideline states recommendation is only in relation to 25°C"}, {"name": "Humalog Mix 50 KwikPen / Mix 25 Penfill", "generic": "Biphasic insulin lispro", "aliases": ["humalog mix 50", "humalog mix 25", "lispro"], "kind": "duration", "unit": "weeks", "value": 4, "condition": "Store below 30°C"}, {"name": "Lantus vial / SoloStar", "generic": "Insulin glargine", "aliases": ["lantus", "glargine"], "kind": "duration", "unit": "weeks", "value": 4, "condition": "Store below 30°C"}, {"name": "NovoMix FlexPen", "generic": "Biphasic insulin aspart", "aliases": ["novomix", "aspart mix"], "kind": "duration", "unit": "weeks", "value": 4, "condition": "Store below 30°C"}, {"name": "NovoRapid FlexPen", "generic": "Insulin aspart", "aliases": ["novorapid", "aspart"], "kind": "duration", "unit": "weeks", "value": 4, "condition": "Store below 30°C"}, {"name": "Ryzodeg FlexPen", "generic": "Insulin aspart / degludec", "aliases": ["ryzodeg", "aspart degludec"], "kind": "duration", "unit": "weeks", "value": 4, "condition": "Store below 25°C"}, {"name": "Soliqua SoloStar", "generic": "Insulin glargine / lixisenatide", "aliases": ["soliqua", "glargine lixisenatide"], "kind": "message", "message": "REFER TO MANUFACTURER'S RECOMMENDATION", "condition": "Guideline states recommendation is only in relation to 25°C"}, {"name": "Toujeo SoloStar", "generic": "Insulin glargine", "aliases": ["toujeo", "glargine"], "kind": "duration", "unit": "weeks", "value": 6, "condition": "Store below 30°C"}, {"name": "Tuberculin PPD Injection 2 TU / 0.1 mL", "generic": "Tuberculin purified protein derivative", "aliases": ["ppd", "tuberculin"], "kind": "duration", "unit": "hours", "value": 24, "condition": "Store at 2–8°C (fridge)"}, {"name": "Cyanocobalamin Injection 1000 mcg/mL, 10 mL", "generic": "Vitamin B12", "aliases": ["cyanocobalamin", "vitamin b12"], "kind": "duration", "unit": "weeks", "value": 2, "condition": "Store below 25°C"}, {"name": "Triamcinolone Acetonide Injection 50 mg/5 mL", "generic": "Triamcinolone acetonide", "aliases": ["triamcinolone"], "kind": "duration", "unit": "months", "value": 1, "condition": "Store in fridge"}, {"name": "Lidocaine 2% Topical Syringe Gel — sterile use", "generic": "Lidocaine gel", "aliases": ["lignocaine gel", "lidocaine gel"], "kind": "message", "message": "DISCARD UNUSED PORTION"}, {"name": "Lidocaine 2% Topical Syringe Gel — non-sterile external use", "generic": "Lidocaine gel", "aliases": ["lignocaine gel", "lidocaine gel", "piles"], "kind": "duration", "unit": "weeks", "value": 1}, {"name": "Lubricating Jelly Sterile 5 g Sachet", "generic": "Sterile lubricating jelly", "aliases": ["lubricating jelly", "jelly sachet"], "kind": "message", "message": "DISCARD UNUSED PORTION"}, {"name": "Lubricating Jelly Sterile 45 g Tube", "generic": "Sterile lubricating jelly", "aliases": ["lubricating jelly", "jelly tube"], "kind": "duration", "unit": "months", "value": 1}, {"name": "Pulmicort Respule — opened respule", "generic": "Budesonide 1 mg/2 mL", "aliases": ["pulmicort", "budesonide", "respule"], "kind": "duration", "unit": "hours", "value": 12}, {"name": "Pulmicort — opened foil pack", "generic": "Budesonide 1 mg/2 mL", "aliases": ["pulmicort", "budesonide", "foil pack"], "kind": "duration", "unit": "months", "value": 3}, {"name": "Atrovent Nebule 0.5 mg/2 mL", "generic": "Ipratropium bromide", "aliases": ["atrovent", "ipratropium"], "kind": "message", "message": "DISCARD UNUSED PORTION"}, {"name": "Ventolin Respiratory Solution 0.5%", "generic": "Salbutamol", "aliases": ["ventolin", "salbutamol"], "kind": "duration", "unit": "months", "value": 1}, {"name": "Nasacort AQ Nasal Spray 55 mcg", "generic": "Triamcinolone nasal spray", "aliases": ["nasacort", "triamcinolone nasal"], "kind": "duration", "unit": "months", "value": 2}, {"name": "Extemporaneously Prepared Eye Drops", "generic": "Pharmacy-compounded eye drops", "aliases": ["compounded eye drops", "pharmacy eye drops"], "kind": "message", "message": "REFER TO CGH PHARMACY COMPOUNDING WORKFLOW"}, {"name": "Tears Naturale Preservative-Free Eye Drops — opened vial", "generic": "Preservative-free artificial tears", "aliases": ["tears naturale", "artificial tears"], "kind": "duration", "unit": "hours", "value": 12}, {"name": "Chlorhexidine Gluconate Irrigation Solution 0.05%, 500 mL", "generic": "Chlorhexidine irrigation", "aliases": ["chlorhexidine irrigation"], "kind": "duration", "unit": "hours", "value": 24}, {"name": "Sodium Chloride Irrigation 0.9%, 500 mL", "generic": "Normal saline irrigation", "aliases": ["sodium chloride irrigation", "normal saline irrigation"], "kind": "duration", "unit": "hours", "value": 24}, {"name": "Water for Irrigation, 500 mL", "generic": "Sterile water for irrigation", "aliases": ["water irrigation", "sterile water irrigation"], "kind": "duration", "unit": "hours", "value": 24}, {"name": "Cetrimide Solution 1% w/v, 500 mL", "generic": "Cetrimide", "aliases": ["cetrimide"], "kind": "duration", "unit": "weeks", "value": 1}, {"name": "Hexanol, 500 mL", "generic": "Chlorhexidine 2% and isopropyl alcohol 70%", "aliases": ["hexanol", "chlorhexidine alcohol"], "kind": "duration", "unit": "weeks", "value": 1}, {"name": "Hexodane, 100 mL", "generic": "Chlorhexidine 2% and methylated spirit 70%", "aliases": ["hexodane"], "kind": "duration", "unit": "weeks", "value": 1}, {"name": "Hydrogen Peroxide Solution 3%, 500 mL", "generic": "Hydrogen peroxide", "aliases": ["hydrogen peroxide"], "kind": "duration", "unit": "months", "value": 1}, {"name": "Alcohol 95% (Methylated Spirit), 500 mL", "generic": "Methylated spirit", "aliases": ["alcohol 95", "methylated spirit"], "kind": "duration", "unit": "months", "value": 6}, {"name": "Calamine Lotion 15%, 100 mL", "generic": "Calamine lotion", "aliases": ["calamine"], "kind": "duration", "unit": "months", "value": 1}, {"name": "Calamine 15% & Menthol 0.4% Lotion, 100 mL", "generic": "Calamine and menthol lotion", "aliases": ["calamine menthol"], "kind": "duration", "unit": "months", "value": 1}, {"name": "Chlorhexidine Mouthwash 0.2%, 200 mL", "generic": "Chlorhexidine mouthwash", "aliases": ["chlorhexidine mouthwash"], "kind": "duration", "unit": "months", "value": 1}, {"name": "Glycerin Thymol Compound Gargle BP, 100 mL", "generic": "Glycerin thymol gargle", "aliases": ["glycerin thymol", "gargle"], "kind": "duration", "unit": "months", "value": 1}, {"name": "Iodine Tincture 1%, 100 mL", "generic": "Iodine tincture", "aliases": ["iodine tincture"], "kind": "duration", "unit": "months", "value": 1}, {"name": "Potassium Permanganate Solution 0.1%, 100 mL", "generic": "Potassium permanganate", "aliases": ["potassium permanganate"], "kind": "duration", "unit": "months", "value": 1}, {"name": "Povidone Iodine Solution 10%, 500 mL", "generic": "Povidone iodine", "aliases": ["povidone iodine", "betadine"], "kind": "duration", "unit": "months", "value": 1}, {"name": "Acetone Solvent, 100 mL", "generic": "Acetone", "aliases": ["acetone"], "kind": "duration", "unit": "months", "value": 6}, {"name": "Methylated Spirit 70% (Septanol), 100 mL", "generic": "Methylated spirit", "aliases": ["septanol", "methylated spirit 70"], "kind": "duration", "unit": "months", "value": 6}, {"name": "Buffered Formaldehyde Solution 4%, 500 mL", "generic": "Formaldehyde solution", "aliases": ["buffered formaldehyde", "formalin"], "kind": "duration", "unit": "months", "value": 6}, {"name": "Hibiscrub 4%, 500 mL", "generic": "Chlorhexidine liquid soap", "aliases": ["hibiscrub", "chlorhexidine soap"], "kind": "duration", "unit": "months", "value": 6}, {"name": "Lidocaine Spray 10%, 50 mL", "generic": "Lidocaine spray", "aliases": ["lignocaine spray", "lidocaine spray"], "kind": "duration", "unit": "months", "value": 6}, {"name": "Octenisan Wash Lotion, 150 mL", "generic": "Octenidine wash lotion", "aliases": ["octenisan", "octenidine"], "kind": "duration", "unit": "months", "value": 6}, {"name": "Olive Oil, 200 mL", "generic": "Olive oil", "aliases": ["olive oil"], "kind": "duration", "unit": "months", "value": 6}, {"name": "Povidone Iodine Surgical Scrub 7.5%, 500 mL", "generic": "Povidone iodine scrub", "aliases": ["povidone iodine scrub", "betadine scrub"], "kind": "duration", "unit": "months", "value": 6}];
+let selected=null;
+
+const $=id=>document.getElementById(id);
+
+function normalise(value){
+  return (value||"")
+    .toLowerCase()
+    .normalize("NFKD")
+    .replace(/[\u0300-\u036f]/g,"")
+    .replace(/[^a-z0-9]+/g," ")
+    .trim();
+}
+
+function compact(value){
+  return normalise(value).replace(/\s+/g,"");
+}
+
+function editDistance(a,b){
+  a=compact(a); b=compact(b);
+  if(a===b) return 0;
+  if(!a.length) return b.length;
+  if(!b.length) return a.length;
+  const prev=Array.from({length:b.length+1},(_,i)=>i);
+  const curr=new Array(b.length+1);
+  for(let i=1;i<=a.length;i++){
+    curr[0]=i;
+    for(let j=1;j<=b.length;j++){
+      const cost=a[i-1]===b[j-1]?0:1;
+      curr[j]=Math.min(
+        curr[j-1]+1,
+        prev[j]+1,
+        prev[j-1]+cost
+      );
+    }
+    for(let j=0;j<=b.length;j++) prev[j]=curr[j];
+  }
+  return prev[b.length];
+}
+
+function termsFor(med){
+  const raw=[med.name,med.generic,...(med.aliases||[])].filter(Boolean);
+  const set=new Set();
+  raw.forEach(item=>{
+    set.add(normalise(item));
+    normalise(item).split(" ").forEach(part=>part && set.add(part));
+  });
+  return [...set];
+}
+
+meds.forEach(m=>m._terms=termsFor(m));
+
+function scoreMedication(med, query){
+  const q=normalise(query);
+  const qc=compact(query);
+  if(!q) return null;
+
+  let best=Infinity;
+  for(const term of med._terms){
+    const tc=compact(term);
+    if(term===q || tc===qc) best=Math.min(best,0);
+    else if(term.startsWith(q) || tc.startsWith(qc)) best=Math.min(best,1);
+    else if(term.includes(q) || tc.includes(qc)) best=Math.min(best,2);
+    else{
+      const distance=editDistance(qc,tc);
+      const allowed=qc.length<=4?1:qc.length<=8?2:3;
+      if(distance<=allowed) best=Math.min(best,3+distance/10);
+    }
+  }
+  return Number.isFinite(best)?best:null;
+}
+
+function show(id){
+  document.querySelectorAll(".screen,.result-screen").forEach(el=>el.classList.remove("active"));
+  $(id).classList.add("active");
+  window.scrollTo({top:0,behavior:"instant"});
+}
+
+function escapeHtml(value){
+  return String(value||"")
+    .replace(/&/g,"&amp;").replace(/</g,"&lt;")
+    .replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+}
+
+function ruleLabel(med){
+  if(med.kind==="message") return med.message;
+  return `${med.value} ${med.unit}`;
+}
+
+function render(query=""){
+  const results=$("results");
+  const q=normalise(query);
+
+  if(!q){
+    results.innerHTML="";
+    results.classList.remove("has-items");
+    return;
+  }
+
+  const matches=meds
+    .map((med,index)=>({med,index,score:scoreMedication(med,q)}))
+    .filter(item=>item.score!==null)
+    .sort((a,b)=>a.score-b.score || a.index-b.index)
+    .slice(0,15);
+
+  results.innerHTML=matches.map(({med})=>`
+    <button class="med-item" type="button" data-med="${escapeHtml(med.name)}">
+      <span class="med-name">${escapeHtml(med.name)}</span>
+      <span class="med-generic">${escapeHtml(med.generic||"")}</span>
+    </button>
+  `).join("");
+
+  results.classList.toggle("has-items",matches.length>0);
+  results.querySelectorAll(".med-item").forEach(button=>{
+    button.addEventListener("click",()=>selectMedication(button.dataset.med));
+  });
+}
+
+function selectMedication(name){
+  selected=meds.find(m=>m.name===name);
+  if(!selected) return;
+
+  $("medName").textContent=selected.name;
+  $("generic").textContent=selected.generic||"";
+  $("ruleText").textContent=ruleLabel(selected);
+  $("condition").textContent=selected.condition||"";
+  setToday();
+  show("calc");
+}
+
+function goHome(){
+  show("home");
+  setTimeout(()=>$("search").focus(),50);
+}
+
+function setToday(){
+  const now=new Date();
+  const local=new Date(now.getTime()-now.getTimezoneOffset()*60000);
+  $("opened").value=local.toISOString().slice(0,10);
+}
+
+function addMonths(date,months){
+  const result=new Date(date);
+  const originalDay=result.getDate();
+  result.setDate(1);
+  result.setMonth(result.getMonth()+months);
+  const finalDay=new Date(result.getFullYear(),result.getMonth()+1,0).getDate();
+  result.setDate(Math.min(originalDay,finalDay));
+  return result;
+}
+
+function formatDate(date,options){
+  return date.toLocaleDateString("en-SG",options);
+}
+
+function calculate(){
+  if(!selected) return;
+
+  $("summaryMedication").textContent=selected.name;
+  $("summaryRule").textContent=ruleLabel(selected);
+
+  const hasStorage=Boolean(selected.condition);
+  $("storageRow").classList.toggle("hidden",!hasStorage);
+  $("summaryStorage").textContent=selected.condition||"";
+
+  if(selected.kind==="message"){
+    $("resultKicker").textContent="INSTRUCTION";
+    $("resultDate").textContent=selected.message;
+    $("resultDay").textContent="";
+    $("openedSummaryRow").classList.add("hidden");
+    show("result");
+    return;
+  }
+
+  const raw=$("opened").value;
+  if(!raw) return;
+
+  $("openedSummaryRow").classList.remove("hidden");
+  const opened=new Date(raw+"T00:00:00");
+  let discard=new Date(opened);
+
+  if(selected.unit==="hours") discard.setHours(discard.getHours()+selected.value);
+  if(selected.unit==="days") discard.setDate(discard.getDate()+selected.value);
+  if(selected.unit==="weeks") discard.setDate(discard.getDate()+selected.value*7);
+  if(selected.unit==="months") discard=addMonths(discard,selected.value);
+
+  $("resultKicker").textContent="DISCARD ON";
+  $("resultDate").textContent=formatDate(discard,{
+    day:"numeric",month:"long",year:"numeric"
+  }).toUpperCase();
+  $("resultDay").textContent=formatDate(discard,{weekday:"long"}).toUpperCase();
+  $("summaryOpened").textContent=formatDate(opened,{
+    day:"numeric",month:"short",year:"numeric"
+  });
+
+  show("result");
+}
+
+function resetApp(){
+  selected=null;
+  $("search").value="";
+  render("");
+  show("home");
+  setTimeout(()=>$("search").focus(),50);
+}
+
+$("search").addEventListener("input",event=>render(event.target.value));
+setToday();
+render("");
+</script>
+</body>
+</html>
