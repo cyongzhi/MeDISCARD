@@ -1,0 +1,720 @@
+[
+  {
+    "name": "DMP",
+    "generic": "Dextromethorphan mixture",
+    "aliases": [
+      "dextromethorphan",
+      "dextromethorphan mixture"
+    ],
+    "kind": "duration",
+    "unit": "months",
+    "value": 6
+  },
+  {
+    "name": "Lactulose",
+    "generic": "Lactulose oral solution",
+    "aliases": [
+      "duphalac"
+    ],
+    "kind": "duration",
+    "unit": "months",
+    "value": 6
+  },
+  {
+    "name": "Keppra",
+    "generic": "Levetiracetam oral solution",
+    "aliases": [
+      "levetiracetam"
+    ],
+    "kind": "duration",
+    "unit": "months",
+    "value": 6
+  },
+  {
+    "name": "MMT",
+    "generic": "Oral mixture",
+    "aliases": [
+      "mmt"
+    ],
+    "kind": "duration",
+    "unit": "months",
+    "value": 6
+  },
+  {
+    "name": "KCL",
+    "generic": "Potassium chloride oral solution",
+    "aliases": [
+      "potassium chloride"
+    ],
+    "kind": "duration",
+    "unit": "months",
+    "value": 6
+  },
+  {
+    "name": "Risperidone Oral Solution 1 mg/mL",
+    "generic": "Risperidone",
+    "aliases": [
+      "risperdal"
+    ],
+    "kind": "duration",
+    "unit": "months",
+    "value": 4
+  },
+  {
+    "name": "Procodin",
+    "generic": "Oral mixture",
+    "aliases": [
+      "procodin"
+    ],
+    "kind": "duration",
+    "unit": "months",
+    "value": 6
+  },
+  {
+    "name": "Dextrose Tolerance Solution (Trutol) 75 g",
+    "generic": "Glucose tolerance solution",
+    "aliases": [
+      "trutol",
+      "dextrose tolerance"
+    ],
+    "kind": "duration",
+    "unit": "hours",
+    "value": 24
+  },
+  {
+    "name": "Gastrografin Oral Solution",
+    "generic": "Diatrizoate oral contrast",
+    "aliases": [
+      "gastrografin",
+      "diatrizoate"
+    ],
+    "kind": "duration",
+    "unit": "hours",
+    "value": 72
+  },
+  {
+    "name": "Glyceryl Trinitrate Tablets 500 mcg",
+    "generic": "Glyceryl trinitrate",
+    "aliases": [
+      "gtn",
+      "nitroglycerin"
+    ],
+    "kind": "duration",
+    "unit": "weeks",
+    "value": 8
+  },
+  {
+    "name": "Actrapid vial / Penfill",
+    "generic": "Human insulin",
+    "aliases": [
+      "actrapid",
+      "regular insulin"
+    ],
+    "kind": "duration",
+    "unit": "weeks",
+    "value": 6,
+    "condition": "Store below 30\u00b0C"
+  },
+  {
+    "name": "Insulatard vial",
+    "generic": "Isophane insulin",
+    "aliases": [
+      "insulatard",
+      "nph insulin"
+    ],
+    "kind": "duration",
+    "unit": "weeks",
+    "value": 4,
+    "condition": "Store below 30\u00b0C"
+  },
+  {
+    "name": "Insulatard Penfill",
+    "generic": "Isophane insulin",
+    "aliases": [
+      "insulatard",
+      "nph insulin"
+    ],
+    "kind": "duration",
+    "unit": "weeks",
+    "value": 6,
+    "condition": "Store below 30\u00b0C"
+  },
+  {
+    "name": "Mixtard vial",
+    "generic": "Biphasic human insulin",
+    "aliases": [
+      "mixtard"
+    ],
+    "kind": "duration",
+    "unit": "weeks",
+    "value": 5,
+    "condition": "Store below 30\u00b0C"
+  },
+  {
+    "name": "Mixtard Penfill",
+    "generic": "Biphasic human insulin",
+    "aliases": [
+      "mixtard"
+    ],
+    "kind": "duration",
+    "unit": "weeks",
+    "value": 6,
+    "condition": "Store below 30\u00b0C"
+  },
+  {
+    "name": "Levemir FlexPen",
+    "generic": "Insulin detemir",
+    "aliases": [
+      "levemir",
+      "detemir"
+    ],
+    "kind": "duration",
+    "unit": "weeks",
+    "value": 6,
+    "condition": "Store below 30\u00b0C"
+  },
+  {
+    "name": "Apidra SoloStar",
+    "generic": "Insulin glulisine",
+    "aliases": [
+      "apidra",
+      "glulisine"
+    ],
+    "kind": "message",
+    "message": "REFER TO MANUFACTURER'S RECOMMENDATION",
+    "condition": "Guideline states recommendation is only in relation to 25\u00b0C"
+  },
+  {
+    "name": "Humalog Mix 50 KwikPen / Mix 25 Penfill",
+    "generic": "Biphasic insulin lispro",
+    "aliases": [
+      "humalog mix 50",
+      "humalog mix 25",
+      "lispro"
+    ],
+    "kind": "duration",
+    "unit": "weeks",
+    "value": 4,
+    "condition": "Store below 30\u00b0C"
+  },
+  {
+    "name": "Lantus vial / SoloStar",
+    "generic": "Insulin glargine",
+    "aliases": [
+      "lantus",
+      "glargine"
+    ],
+    "kind": "duration",
+    "unit": "weeks",
+    "value": 4,
+    "condition": "Store below 30\u00b0C"
+  },
+  {
+    "name": "NovoMix FlexPen",
+    "generic": "Biphasic insulin aspart",
+    "aliases": [
+      "novomix",
+      "aspart mix"
+    ],
+    "kind": "duration",
+    "unit": "weeks",
+    "value": 4,
+    "condition": "Store below 30\u00b0C"
+  },
+  {
+    "name": "NovoRapid FlexPen",
+    "generic": "Insulin aspart",
+    "aliases": [
+      "novorapid",
+      "aspart"
+    ],
+    "kind": "duration",
+    "unit": "weeks",
+    "value": 4,
+    "condition": "Store below 30\u00b0C"
+  },
+  {
+    "name": "Ryzodeg FlexPen",
+    "generic": "Insulin aspart / degludec",
+    "aliases": [
+      "ryzodeg",
+      "aspart degludec"
+    ],
+    "kind": "duration",
+    "unit": "weeks",
+    "value": 4,
+    "condition": "Store below 25\u00b0C"
+  },
+  {
+    "name": "Soliqua SoloStar",
+    "generic": "Insulin glargine / lixisenatide",
+    "aliases": [
+      "soliqua",
+      "glargine lixisenatide"
+    ],
+    "kind": "message",
+    "message": "REFER TO MANUFACTURER'S RECOMMENDATION",
+    "condition": "Guideline states recommendation is only in relation to 25\u00b0C"
+  },
+  {
+    "name": "Toujeo SoloStar",
+    "generic": "Insulin glargine",
+    "aliases": [
+      "toujeo",
+      "glargine"
+    ],
+    "kind": "duration",
+    "unit": "weeks",
+    "value": 6,
+    "condition": "Store below 30\u00b0C"
+  },
+  {
+    "name": "Tuberculin PPD Injection 2 TU / 0.1 mL",
+    "generic": "Tuberculin purified protein derivative",
+    "aliases": [
+      "ppd",
+      "tuberculin"
+    ],
+    "kind": "duration",
+    "unit": "hours",
+    "value": 24,
+    "condition": "Store at 2\u20138\u00b0C (fridge)"
+  },
+  {
+    "name": "Cyanocobalamin Injection 1000 mcg/mL, 10 mL",
+    "generic": "Vitamin B12",
+    "aliases": [
+      "cyanocobalamin",
+      "vitamin b12"
+    ],
+    "kind": "duration",
+    "unit": "weeks",
+    "value": 2,
+    "condition": "Store below 25\u00b0C"
+  },
+  {
+    "name": "Triamcinolone Acetonide Injection 50 mg/5 mL",
+    "generic": "Triamcinolone acetonide",
+    "aliases": [
+      "triamcinolone"
+    ],
+    "kind": "duration",
+    "unit": "months",
+    "value": 1,
+    "condition": "Store in fridge"
+  },
+  {
+    "name": "Lidocaine 2% Topical Syringe Gel \u2014 sterile use",
+    "generic": "Lidocaine gel",
+    "aliases": [
+      "lignocaine gel",
+      "lidocaine gel"
+    ],
+    "kind": "message",
+    "message": "DISCARD UNUSED PORTION"
+  },
+  {
+    "name": "Lidocaine 2% Topical Syringe Gel \u2014 non-sterile external use",
+    "generic": "Lidocaine gel",
+    "aliases": [
+      "lignocaine gel",
+      "lidocaine gel",
+      "piles"
+    ],
+    "kind": "duration",
+    "unit": "weeks",
+    "value": 1
+  },
+  {
+    "name": "Lubricating Jelly Sterile 5 g Sachet",
+    "generic": "Sterile lubricating jelly",
+    "aliases": [
+      "lubricating jelly",
+      "jelly sachet"
+    ],
+    "kind": "message",
+    "message": "DISCARD UNUSED PORTION"
+  },
+  {
+    "name": "Lubricating Jelly Sterile 45 g Tube",
+    "generic": "Sterile lubricating jelly",
+    "aliases": [
+      "lubricating jelly",
+      "jelly tube"
+    ],
+    "kind": "duration",
+    "unit": "months",
+    "value": 1
+  },
+  {
+    "name": "Pulmicort Respule \u2014 opened respule",
+    "generic": "Budesonide 1 mg/2 mL",
+    "aliases": [
+      "pulmicort",
+      "budesonide",
+      "respule"
+    ],
+    "kind": "duration",
+    "unit": "hours",
+    "value": 12
+  },
+  {
+    "name": "Pulmicort \u2014 opened foil pack",
+    "generic": "Budesonide 1 mg/2 mL",
+    "aliases": [
+      "pulmicort",
+      "budesonide",
+      "foil pack"
+    ],
+    "kind": "duration",
+    "unit": "months",
+    "value": 3
+  },
+  {
+    "name": "Atrovent Nebule 0.5 mg/2 mL",
+    "generic": "Ipratropium bromide",
+    "aliases": [
+      "atrovent",
+      "ipratropium"
+    ],
+    "kind": "message",
+    "message": "DISCARD UNUSED PORTION"
+  },
+  {
+    "name": "Ventolin Respiratory Solution 0.5%",
+    "generic": "Salbutamol",
+    "aliases": [
+      "ventolin",
+      "salbutamol"
+    ],
+    "kind": "duration",
+    "unit": "months",
+    "value": 1
+  },
+  {
+    "name": "Nasacort AQ Nasal Spray 55 mcg",
+    "generic": "Triamcinolone nasal spray",
+    "aliases": [
+      "nasacort",
+      "triamcinolone nasal"
+    ],
+    "kind": "duration",
+    "unit": "months",
+    "value": 2
+  },
+  {
+    "name": "Extemporaneously Prepared Eye Drops",
+    "generic": "Pharmacy-compounded eye drops",
+    "aliases": [
+      "compounded eye drops",
+      "pharmacy eye drops"
+    ],
+    "kind": "message",
+    "message": "REFER TO CGH PHARMACY COMPOUNDING WORKFLOW"
+  },
+  {
+    "name": "Tears Naturale Preservative-Free Eye Drops \u2014 opened vial",
+    "generic": "Preservative-free artificial tears",
+    "aliases": [
+      "tears naturale",
+      "artificial tears"
+    ],
+    "kind": "duration",
+    "unit": "hours",
+    "value": 12
+  },
+  {
+    "name": "Chlorhexidine Gluconate Irrigation Solution 0.05%, 500 mL",
+    "generic": "Chlorhexidine irrigation",
+    "aliases": [
+      "chlorhexidine irrigation"
+    ],
+    "kind": "duration",
+    "unit": "hours",
+    "value": 24
+  },
+  {
+    "name": "Sodium Chloride Irrigation 0.9%, 500 mL",
+    "generic": "Normal saline irrigation",
+    "aliases": [
+      "sodium chloride irrigation",
+      "normal saline irrigation"
+    ],
+    "kind": "duration",
+    "unit": "hours",
+    "value": 24
+  },
+  {
+    "name": "Water for Irrigation, 500 mL",
+    "generic": "Sterile water for irrigation",
+    "aliases": [
+      "water irrigation",
+      "sterile water irrigation"
+    ],
+    "kind": "duration",
+    "unit": "hours",
+    "value": 24
+  },
+  {
+    "name": "Cetrimide Solution 1% w/v, 500 mL",
+    "generic": "Cetrimide",
+    "aliases": [
+      "cetrimide"
+    ],
+    "kind": "duration",
+    "unit": "weeks",
+    "value": 1
+  },
+  {
+    "name": "Hexanol, 500 mL",
+    "generic": "Chlorhexidine 2% and isopropyl alcohol 70%",
+    "aliases": [
+      "hexanol",
+      "chlorhexidine alcohol"
+    ],
+    "kind": "duration",
+    "unit": "weeks",
+    "value": 1
+  },
+  {
+    "name": "Hexodane, 100 mL",
+    "generic": "Chlorhexidine 2% and methylated spirit 70%",
+    "aliases": [
+      "hexodane"
+    ],
+    "kind": "duration",
+    "unit": "weeks",
+    "value": 1
+  },
+  {
+    "name": "Hydrogen Peroxide Solution 3%, 500 mL",
+    "generic": "Hydrogen peroxide",
+    "aliases": [
+      "hydrogen peroxide"
+    ],
+    "kind": "duration",
+    "unit": "months",
+    "value": 1
+  },
+  {
+    "name": "Alcohol 95% (Methylated Spirit), 500 mL",
+    "generic": "Methylated spirit",
+    "aliases": [
+      "alcohol 95",
+      "methylated spirit"
+    ],
+    "kind": "duration",
+    "unit": "months",
+    "value": 6
+  },
+  {
+    "name": "Calamine Lotion 15%, 100 mL",
+    "generic": "Calamine lotion",
+    "aliases": [
+      "calamine"
+    ],
+    "kind": "duration",
+    "unit": "months",
+    "value": 1
+  },
+  {
+    "name": "Calamine 15% & Menthol 0.4% Lotion, 100 mL",
+    "generic": "Calamine and menthol lotion",
+    "aliases": [
+      "calamine menthol"
+    ],
+    "kind": "duration",
+    "unit": "months",
+    "value": 1
+  },
+  {
+    "name": "Chlorhexidine Mouthwash 0.2%, 200 mL",
+    "generic": "Chlorhexidine mouthwash",
+    "aliases": [
+      "chlorhexidine mouthwash"
+    ],
+    "kind": "duration",
+    "unit": "months",
+    "value": 1
+  },
+  {
+    "name": "Glycerin Thymol Compound Gargle BP, 100 mL",
+    "generic": "Glycerin thymol gargle",
+    "aliases": [
+      "glycerin thymol",
+      "gargle"
+    ],
+    "kind": "duration",
+    "unit": "months",
+    "value": 1
+  },
+  {
+    "name": "Iodine Tincture 1%, 100 mL",
+    "generic": "Iodine tincture",
+    "aliases": [
+      "iodine tincture"
+    ],
+    "kind": "duration",
+    "unit": "months",
+    "value": 1
+  },
+  {
+    "name": "Potassium Permanganate Solution 0.1%, 100 mL",
+    "generic": "Potassium permanganate",
+    "aliases": [
+      "potassium permanganate"
+    ],
+    "kind": "duration",
+    "unit": "months",
+    "value": 1
+  },
+  {
+    "name": "Povidone Iodine Solution 10%, 500 mL",
+    "generic": "Povidone iodine",
+    "aliases": [
+      "povidone iodine",
+      "betadine"
+    ],
+    "kind": "duration",
+    "unit": "months",
+    "value": 1
+  },
+  {
+    "name": "Acetone Solvent, 100 mL",
+    "generic": "Acetone",
+    "aliases": [
+      "acetone"
+    ],
+    "kind": "duration",
+    "unit": "months",
+    "value": 6
+  },
+  {
+    "name": "Methylated Spirit 70% (Septanol), 100 mL",
+    "generic": "Methylated spirit",
+    "aliases": [
+      "septanol",
+      "methylated spirit 70"
+    ],
+    "kind": "duration",
+    "unit": "months",
+    "value": 6
+  },
+  {
+    "name": "Buffered Formaldehyde Solution 4%, 500 mL",
+    "generic": "Formaldehyde solution",
+    "aliases": [
+      "buffered formaldehyde",
+      "formalin"
+    ],
+    "kind": "duration",
+    "unit": "months",
+    "value": 6
+  },
+  {
+    "name": "Hibiscrub 4%, 500 mL",
+    "generic": "Chlorhexidine liquid soap",
+    "aliases": [
+      "hibiscrub",
+      "chlorhexidine soap"
+    ],
+    "kind": "duration",
+    "unit": "months",
+    "value": 6
+  },
+  {
+    "name": "Lidocaine Spray 10%, 50 mL",
+    "generic": "Lidocaine spray",
+    "aliases": [
+      "lignocaine spray",
+      "lidocaine spray"
+    ],
+    "kind": "duration",
+    "unit": "months",
+    "value": 6
+  },
+  {
+    "name": "Octenisan Wash Lotion, 150 mL",
+    "generic": "Octenidine wash lotion",
+    "aliases": [
+      "octenisan",
+      "octenidine"
+    ],
+    "kind": "duration",
+    "unit": "months",
+    "value": 6
+  },
+  {
+    "name": "Olive Oil, 200 mL",
+    "generic": "Olive oil",
+    "aliases": [
+      "olive oil"
+    ],
+    "kind": "duration",
+    "unit": "months",
+    "value": 6
+  },
+  {
+    "name": "Povidone Iodine Surgical Scrub 7.5%, 500 mL",
+    "generic": "Povidone iodine scrub",
+    "aliases": [
+      "povidone iodine scrub",
+      "betadine scrub"
+    ],
+    "kind": "duration",
+    "unit": "months",
+    "value": 6
+  },
+  {
+    "name": "Oral Solution (Others)",
+    "generic": "Other oral solutions",
+    "aliases": [
+      "oral solution",
+      "solution",
+      "syrup"
+    ],
+    "kind": "duration",
+    "unit": "months",
+    "value": 6
+  },
+  {
+    "name": "Creams - Tube/Pump Dispenser (Others)",
+    "generic": "Other topical creams",
+    "aliases": [
+      "cream",
+      "tube",
+      "pump",
+      "dispenser"
+    ],
+    "kind": "duration",
+    "unit": "months",
+    "value": 6
+  },
+  {
+    "name": "Creams - Pot/Tub/Jar (Others)",
+    "generic": "Other topical creams",
+    "aliases": [
+      "cream",
+      "pot",
+      "tub",
+      "jar"
+    ],
+    "kind": "duration",
+    "unit": "months",
+    "value": 3
+  },
+  {
+    "name": "Eye Drops (Others)",
+    "generic": "Other eye drops",
+    "aliases": [
+      "eye drop",
+      "eye drops",
+      "eyedrop",
+      "eyedrops",
+      "ophthalmic"
+    ],
+    "kind": "duration",
+    "unit": "months",
+    "value": 1
+  }
+]
